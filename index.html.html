@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Integrales Directas 💖</title>
+
+<script src="https://unpkg.com/algebrite/dist/algebrite.bundle-for-browser.js"></script>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#09090f;
+    font-family:Arial, sans-serif;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:700px;
+    background:#111827;
+    padding:35px;
+    border-radius:25px;
+    box-shadow:
+    0 0 25px rgba(236,72,153,.35),
+    0 0 50px rgba(168,85,247,.25);
+    margin-top: 40px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:30px;
+    font-size:35px;
+    background:linear-gradient(to right,#ff71c6,#a855f7);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+input{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:15px;
+    background:#1f2937;
+    color:white;
+    font-size:18px;
+    margin-bottom:20px;
+    outline:none;
+}
+
+input::placeholder{
+    color:#9ca3af;
+}
+
+button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(to right,#ec4899,#8b5cf6);
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.02);
+    box-shadow:
+    0 0 20px rgba(236,72,153,.45),
+    0 0 40px rgba(168,85,247,.35);
+}
+
+.resultado{
+    margin-top:20px;
+    background:#0f172a;
+    padding:20px;
+    border-radius:15px;
+    line-height:2;
+    overflow-wrap:break-word;
+}
+
+/* Encabezados superiores profesionales */
+.meta-info-izq {
+    position:absolute;
+    top:20px;
+    left:20px;
+    font-size:16px;
+    font-weight:bold;
+    background:linear-gradient(to right,#c084fc,#ff71c6);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    letter-spacing: 1px;
+}
+
+.firma{
+    position:absolute;
+    top:20px;
+    right:20px;
+    font-size:16px;
+    font-weight:bold;
+    background:linear-gradient(to right,#ff71c6,#a855f7);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    opacity:.9;
+    letter-spacing:1px;
+}
+
+.procedimiento{
+    margin-top:20px;
+    background:#111827;
+    padding:20px;
+    border-radius:15px;
+    border-left:5px solid #d946ef;
+}
+
+.rosa{
+    color:#f472b6;
+    font-weight:bold;
+}
+
+.morado{
+    color:#c084fc;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Sección de información escolar y créditos -->
+<div class="meta-info-izq">
+    6B Cálculo Integral 📐
+</div>
+
+<div class="firma">
+    Paula Tovar 💖
+</div>
+
+<div class="container">
+    <h1>Integrales Directas 💖</h1>
+
+    <input
+        type="text"
+        id="funcion"
+        placeholder="Ejemplo: x^2"
+    >
+
+    <button onclick="integrar()">
+        Integrar ✨
+    </button>
+
+    <div class="resultado" id="resultado">
+        Esperando función...
+    </div>
+</div>
+
+<script>
+function integrar(){
+    let funcion = document.getElementById("funcion").value.replace(/\s/g,'');
+    let resultadoDiv = document.getElementById("resultado");
+
+    try{
+        let integral = Algebrite.integral(funcion).toString();
+        let pasos = "";
+
+        // Casos específicos con respuestas personalizadas estéticas y detalladas
+        if(funcion == "x^2"){
+            pasos = `
+            <div class="morado">Fórmula de Potencia Aplicada:</div>
+            ∫ xⁿ dx = (xⁿ⁺¹) / (n + 1)<br><br>
+            <span class="rosa">Identificando el exponente:</span><br>
+            n = 2<br><br>
+            <span class="rosa">Sustituyendo y resolviendo:</span><br>
+            = (x²⁺¹) / (2 + 1)<br>
+            = x³ / 3
+            `;
+        }
+        else if(funcion == "cos(x)"){
+            pasos = `
+            <div class="morado">Fórmula Trigonométrica Directa:</div>
+            ∫ cos(x) dx = sin(x)<br><br>
+            <span class="rosa">Análisis:</span><br>
+            La derivada de sin(x) es directamente cos(x), por lo que su antiderivada inmediata no requiere manipulaciones algebraicas adicionales.
+            `;
+        }
+        else if(funcion == "e^x"){
+            pasos = `
+            <div class="morado">Fórmula Exponencial Directa:</div>
+            ∫ e^x dx = e^x<br><br>
+            <span class="rosa">Análisis:</span><br>
+            La función exponencial de base natural es la única función que permanece idéntica tanto al derivarse como al integrarse de forma inmediata.
+            `;
+        }
+        // Fallback analítico condicional para cualquier otra combinación o función
+        else{
+            if(funcion.includes("^")){
+                pasos += `<div class="morado">1. Análisis de Potencia:</div>Detectada potencia en la expresión. Se aplica la propiedad: <b>∫xⁿ dx = (xⁿ⁺¹)/(n+1)</b> para n ≠ -1.<br><br>`;
+            }
+            if(funcion.includes("sin")){
+                pasos += `<div class="morado">2. Análisis Trigonométrico (Seno):</div>Se aplica el teorema directo de integración trigonométrica: <b>∫sin(x)dx = -cos(x)</b>.<br><br>`;
+            }
+            if(funcion.includes("cos")){
+                pasos += `<div class="morado">3. Análisis Trigonométrico (Coseno):</div>Se aplica el teorema directo de integración trigonométrica: <b>∫cos(x)dx = sin(x)</b>.<br><br>`;
+            }
+            if(funcion.includes("sqrt")){
+                pasos += `<div class="morado">4. Transformación de Raíz:</div>Se reescribe analíticamente el radical en forma de potencia: <b>sqrt(x) = x^(1/2)</b> antes de integrar.<br><br>`;
+            }
+            if(funcion.includes("e^")){
+                pasos += `<div class="morado">5. Análisis Exponencial:</div>Se evalúa el comportamiento de la base e. Para casos inmediatos: <b>∫e^x dx = e^x</b>.<br><br>`;
+            }
+            if(pasos === ""){
+                pasos = `
+                1. Se descompone la función en términos algebraicos básicos.<br><br>
+                2. Se identifica la tabla de integrales inmediatas correspondiente.<br><br>
+                3. Se calcula el resultado de manera directa término por término.
+                `;
+            }
+        }
+
+        resultadoDiv.innerHTML = `
+        <div class="rosa">Integral a resolver:</div>
+        ∫ ${funcion} dx<br><br>
+        
+        <div class="morado">Resultado Directo:</div>
+        ${integral}
+
+        <div class="procedimiento">
+            <div class="rosa">Procedimiento paso a paso:</div><br>
+            ${pasos}<br><br>
+            <div class="morado">Resultado final:</div><br>
+            ${integral} + C
+        </div>
+        `;
+
+    }catch(error){
+        resultadoDiv.innerHTML = `
+        <span style="color:#fb7185;">
+            ❌ Error al procesar la expresión matemática. Revisa la sintaxis.
+        </span>
+        `;
+    }
+}
+</script>
+</body>
+</html>
